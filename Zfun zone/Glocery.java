@@ -6,7 +6,7 @@ public class Glocery {
 
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("What is the kind of fruit you would like to purchase?");
+        System.out.println("What is the kind of fruit you would like to purchase:");
         String fruit = scanner.nextLine();
 
         System.out.println("What is the price of the fruit:");

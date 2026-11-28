@@ -1,11 +1,24 @@
-public class boot {                                   
+import java.util.HashMap;                              // ADDED
+
+public class boot {
     private String item;
     private int price;
     private String coffeeName;
     private int coffeePrice;
 
     private static final double MAX_PRICE = 100.0;
-    private static final String[] VALID_NAME = {"latte", "cappuccino", "espresso", "americano", "mocha"};
+
+    // CHANGED: the VALID_NAME array is replaced by a map of drink name -> price
+    private static final HashMap<String, Integer> MENU = new HashMap<>();
+
+    // ADDED: static block fills the map once, when the class loads
+    static {
+        MENU.put("latte", 5);
+        MENU.put("cappuccino", 6);
+        MENU.put("espresso", 4);
+        MENU.put("americano", 4);
+        MENU.put("mocha", 7);
+    }
 
     public boot(String item, int price) {
         this.item = item;
@@ -19,7 +32,6 @@ public class boot {
         setCoffeeName(coffeeName);
     }
 
-   
     public double payAfterTax() {
         double tax = 0.08;
         return price + (price * tax);
@@ -41,13 +53,13 @@ public class boot {
         }
 
         String lowercaseName = coffeeName.trim().toLowerCase();
-        for (String validName : VALID_NAME) {
-            if (validName.equals(lowercaseName)) {
-                this.coffeeName = lowercaseName;
-                return;
-            }
+
+        // CHANGED: one containsKey check replaces the for loop
+        if (!MENU.containsKey(lowercaseName)) {
+            throw new IllegalArgumentException(
+                "Invalid drink name. Must be one of: " + String.join(", ", MENU.keySet()));
         }
-        throw new IllegalArgumentException("Invalid drink name. Must be one of: " + String.join(", ", VALID_NAME));
+        this.coffeeName = lowercaseName;
     }
 
     public void setCoffeePrice(int coffeePrice) {
@@ -60,11 +72,19 @@ public class boot {
         this.coffeePrice = coffeePrice;
     }
 
+    // ADDED: looks up the official menu price for the current drink
+    public int getMenuPrice() {
+        if (coffeeName == null) {
+            throw new IllegalStateException("No coffee name has been set.");
+        }
+        return MENU.get(coffeeName);
+    }
+
     public String getItem() {
         return item;
     }
 
-    public int getPrice() {                           
+    public int getPrice() {
         return price;
     }
 
