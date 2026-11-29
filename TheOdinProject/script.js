@@ -1,13 +1,16 @@
 const readline = readline("readline");
+let lastName;
 let user = {
     name: "Abunuazi",
     age: 20
 };
 let key = "likes bird";
 
-const r1 = readline.createInterface({
-    input: Process.stdin,
-    output: process.stdout,
+const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+
+rl.question("Enter your name: ", (lastName) => {
+    console.log("Hello, " + lastName);
+    rl.close();
 });
 
 user.isAdmin = true;
