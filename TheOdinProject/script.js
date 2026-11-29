@@ -1,5 +1,5 @@
-const readline = readline("readline");
-let lastName;
+const readline = require("readline");     
+
 let user = {
     name: "Abunuazi",
     age: 20
@@ -8,24 +8,15 @@ let key = "likes bird";
 
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
 
-rl.question("Enter your name: ", (lastName) => {
-    console.log("Hello, " + lastName);
+
+rl.question("What do you want to know about the user? (name, age) ", (man) => {   // ADDED: defines `man`
+    user.isAdmin = true;
+    user[key] = false;
+
+    console.log(user.name + " aging " + user.age + "'s of old is admin: " + user.isAdmin + " and likes birds: " + user[key]);
+
+    delete user[key];
+    console.log(user[man]);
+
     rl.close();
 });
-
-user.isAdmin = true;
-user[key] = false;
-
-
-console.log(user.name + " aging " + user.age + "'s of old is admin: " + user.isAdmin +  " and likes birds: " +  user[key]);
-
-delete user[key];
-console.log(user[man]);
-
-
-
-// displays in browser
-/*
-alert( user.name);
-alert(user.age); 
-*/
