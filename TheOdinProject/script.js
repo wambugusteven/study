@@ -20,3 +20,17 @@ rl.question("What do you want to know about the user? (name, age) ", (man) => { 
 
     rl.close();
 });
+
+function increaseCounterObject(objectCounter) {
+  objectCounter.counter += 1;
+}
+
+function increaseCounterPrimitive(primitiveCounter) {
+  primitiveCounter += 1;
+}
+
+const object = { counter: 0 };
+let primitive = 0;
+
+increaseCounterObject(object);
+increaseCounterPrimitive(primitive);
