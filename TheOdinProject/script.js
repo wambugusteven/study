@@ -9,7 +9,7 @@ let key = "likes bird";
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
 
 
-rl.question("What do you want to know about the user? (name, age) ", (man) => {   // ADDED: defines `man`
+rl.question("What do you want to know about the user? (name, age) ", (man) => {
     user.isAdmin = true;
     user[key] = false;
 
