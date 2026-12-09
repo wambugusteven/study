@@ -28,7 +28,7 @@ public class marks {
 
         for(int n: number) {
             sum += n;
-            product += n;
+            product *= n;
         }
         double average =  product/count;
 
