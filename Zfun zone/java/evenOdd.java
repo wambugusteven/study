@@ -30,6 +30,26 @@ public class evenOdd {
         System.out.println("The sum of all even numbers below 100 is: " + evenSum);
         System.out.println("The product of even numbers below 100 is: " + evenProduct);
         System.out.println("The average of even numbers below 100 is: " + evenAverage);
+
+
+        //odd numbers
+
+        int oddSum = 0;
+        BigInteger oddProduct = BigInteger.ONE;
+        // int oddProduct = 1;
+
+        int[] oddArray = IntStream.iterate(1, s -> s < 100, s -> s + 2).toArray();
+
+        for(int o: oddArray) {
+            oddSum += o;
+            oddProduct = oddProduct.multiply(BigInteger.valueOf(o));
+            // oddProduct += oddProduct'
+        }
+        double oddAverage = (double) oddSum / oddArray.length;
+
+        System.out.println("The sum of all odd numbers below 100 is: " + oddSum);
+        System.out.println("The product of odd numbers below 100 is: " + oddProduct);
+        System.out.println("The average of odd numbers below 100 is: " + oddAverage);
     
     }
 }
