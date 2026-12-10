@@ -1,25 +1,28 @@
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.stream.IntStream;
 
-public Class evenOdd {
+public class evenOdd {
     public static void main(String[] args) {
 
         ArrayList<Integer> evenNumber = new ArrayList<>();
-        int evenValue = 1;
+        int evenValue = 2;
 
         while(evenValue < 100) {
             evenNumber.add(evenValue);
             evenValue += 2;
         }
 
-        int[] evenArray = evenNumber.stream().mapToInt(Integer::intvalue).toArray();
+        int[] evenArray = evenNumber.stream().mapToInt(Integer::intValue).toArray();
 
         int evenSum = 0;
-        int evenProduct = 1;
+        BigInteger evenProduct = BigInteger.ONE;
+        // int evenProduct = 1; overflows silently hence cannot be used
 
         for(int e: evenArray) {
             evenSum += e;
-            evenProduct *= e;
+            //evenProduct *= e;
+            evenProduct = evenProduct.multiply(BigInteger.valueOf(e));
         }
 
         double evenAverage = (double) evenSum / evenArray.length;
