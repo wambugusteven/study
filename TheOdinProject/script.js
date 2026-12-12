@@ -55,3 +55,17 @@ const car = {
 
 
 };
+
+const rps = {
+  playerScore: 0,
+  computerScore: 0,
+  playRound(playerChoice) {
+  },
+  getWinningPlayer() {
+  },
+  reset() {
+  
+  },
+};
+
+
