@@ -3,12 +3,12 @@ import java.util.ArrayList;
 import java.util.stream.IntStream;
 
 public class evenOdd {
-    public static void main(String[] args) 
+    public static void main(String[] args) {
         File file = new File( completePath("EXAMPLE"));
         if (file.isFile()) {
             System.out.println("A file named Example exist");
         } else if (file.isDirectory()) {
-            System.out.println("A directory named Example exist") {
+            System.out.println("A directory named Example exist");
 
         }
 
