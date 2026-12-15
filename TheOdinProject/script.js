@@ -71,9 +71,17 @@ const rps = {
 // object constructors
 
 function Player (name, maker) {
+  if(!new.target) {
+    throw Error("You must use the 'new' operator to call player object")
+  }
   this.name = name;
   this.maker = maker;
+  this.sayName = function () {
+    console.log("My name is: " + this.name);
+  }
 }
 
 const player1 = new Player("Steve", "A");
+const player2 = new Player("MacLaghinn", "7");
 console.log(player1.name + " " + player1.maker);
+player2.sayName();
