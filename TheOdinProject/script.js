@@ -1,4 +1,4 @@
-const readline = require("readline");     
+/*const readline = require("readline");     
 
 let user = {
     name: "Abunuazi",
@@ -67,5 +67,13 @@ const rps = {
   
   },
 };
+*/
+// object constructors
 
+function Player (name, maker) {
+  this.name = name;
+  this.maker = maker;
+}
 
+const player1 = new Player("Steve", "A");
+console.log(player1.name + " " + player1.maker);
